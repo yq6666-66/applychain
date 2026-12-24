@@ -10,7 +10,7 @@
 3. 浏览器打开 **http://127.0.0.1:4173**。使用同一浏览器和地址才能读取同一个本地库。先点「体验演示」，示例独立于真实数据。
 4. 关闭本地服务的命令窗口停止运行。缓存就绪后可断网重开；不保证后台通知。请在浏览器清理或换电脑前下载完整备份。
 
-开发：`npm ci`、`npm run dev`、`npm run build`、`npm run verify`。浏览器测试默认 Playwright Chromium，若没有可以执行 `npx playwright install chromium`；若已有兼容 Chromium，设置 CHROMIUM_PATH。开发/本地包使用固定端口，请避免把实际个人数据混进开发测试。代码目前在本地项目，未创建 GitHub 远程。
+开发：`npm ci`、`npm run dev`、`npm run build`、`npm run verify`。浏览器测试默认 Playwright Chromium，若没有可以执行 `npx playwright install chromium`；若已有兼容 Chromium，设置 CHROMIUM_PATH。开发/本地包使用固定端口，请避免把实际个人数据混进开发测试。本项目已同步到 GitHub 私有仓库 `yq6666-66/applychain`，非正式发布。
 
 ## 主流程
 - 创建考试/岗位尝试→导入纯文本公告、核对字段、阶段、来源、条件与作用范围→确认生成规则。
@@ -24,4 +24,8 @@
 
 [架构与实现偏差](docs/architecture.md) · [实测报告](docs/qa/report.md) · [真人体验记录模板](docs/ux/feedback.md) · [复盘和面试提纲](docs/retrospective.md)。
 
-本地演示系统和代码通过阶段性验证，但完整验收仍有缺口，详见实测报告。不要把脚本操作、移动视口或假定时钟冒充真人体验、物理设备或真实招考。建议 MIT 的正式开源许可和 GitHub 可见性/发布留待用户确认。
+本地演示系统和代码通过阶段性验证，但完整验收仍有缺口，详见实测报告。不要把脚本操作、移动视口或假定时钟冒充真人体验、物理设备或真实招考。建议 MIT 的正式开源许可、公开可见性和发布仍留待用户确认。
+
+## 演示与精确历史备份
+- [实际演示 MP4](docs/demo/demo.mp4)：205.04 秒，1440×900，合成数据、实际 Chromium 操作、无音轨。
+- [本地原始 Git bundle](docs/archive/ApplyChain-local.bundle) 与 [远程导入记录](docs/archive/README.md)：两次开发提交的文件树均逐 SHA 验证，远程提交采用相同树重新建立，原始提交历史保留在 bundle 内。
