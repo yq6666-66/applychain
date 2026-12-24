@@ -1,0 +1,15 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> applychain@1.0.0-snapshot test
+> vitest run
+
+
+ RUN  v3.2.7 /workspace/shared/ApplyChain
+
+ ✓ tests/domain.test.ts (44 tests) 155ms
+
+ Test Files  1 passed (1)
+      Tests  44 passed (44)
+   Start at  04:09:00
+   Duration  776ms (transform 145ms, setup 0ms, collect 262ms, tests 155ms, environment 0ms, prepare 75ms)
+

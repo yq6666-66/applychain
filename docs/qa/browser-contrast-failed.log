@@ -1,0 +1,60 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> applychain@1.0.0-snapshot test:e2e
+> playwright test
+
+[WebServer] (node:326) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:339) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:351) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/ui.spec.ts:3:1 › T08 T10 T16 actual demo diff, language, local isolation and screenshot (1.1s)
+  ✓  2 tests/ui.spec.ts:12:1 › T01 T04 actual public text import, user confirmation, state and persistence (659ms)
+[{"id":"color-contrast","nodes":[{"target":["div:nth-child(1) > .block.muted"],"summary":"Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #64748b, background color: #f6f8fa, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"},{"target":["footer"],"summary":"Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #64748b, background color: #f6f8fa, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"}]}]
+  ✘  3 tests/ui.spec.ts:17:1 › T13 T29 actual offline reopen, mobile overflow and axe (1.1s)
+
+
+  1) tests/ui.spec.ts:17:1 › T13 T29 actual offline reopen, mobile overflow and axe ────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "color-contrast",
+    + ]
+
+      18 |  await page.goto('/');await page.getByRole('button',{name:'体验演示'}).click();await expect(page.getByText('离线缓存就绪')).toBeVisible({timeout:15000});await expect(page.getByText('公告变更（需处理）')).toBeVisible()
+      19 |  await page.setViewportSize({width:390,height:844});await page.screenshot({path:'docs/qa/dashboard-mobile.png',fullPage:true});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true)
+    > 20 |  const results=await new AxeBuilder({page}).analyze(); console.log(JSON.stringify(results.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))));expect(results.violations.filter(v=>['serious','critical'].includes(v.impact??'')).map(v=>v.id)).toEqual([])
+         |                                                                                                                                                                                                                                                                                                ^
+      21 |  await context.setOffline(true);await page.reload();await expect(page.getByRole('heading',{name:'报考仪表盘'})).toBeVisible();await page.getByRole('button',{name:'体验演示'}).click();await expect(page.getByText('公告变更（需处理）')).toBeVisible()
+      22 | })
+      23 |
+        at /workspace/shared/ApplyChain/tests/ui.spec.ts:20:288
+
+    Error Context: test-results/ui-T13-T29-actual-offline-reopen-mobile-overflow-and-axe/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/ui-T13-T29-actual-offline-reopen-mobile-overflow-and-axe/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/ui-T13-T29-actual-offline-reopen-mobile-overflow-and-axe/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/ui.spec.ts:17:1 › T13 T29 actual offline reopen, mobile overflow and axe ─────────────────
+  2 passed (4.4s)
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

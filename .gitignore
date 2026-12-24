@@ -1,0 +1,9 @@
+node_modules/
+.pw-browsers/
+test-results/
+playwright-report/
+docs/demo/recordings/
+*.local
+.env*
+docs/demo/demo.webm
+docs/qa/demo-server.log

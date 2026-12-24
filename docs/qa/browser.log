@@ -1,0 +1,43 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> applychain@1.0.0-snapshot test:e2e
+> playwright test
+
+[WebServer] (node:32) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:45) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+(node:57) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  scope: 'browser click to visible dashboard (automation included, warm view)',
+  exams: 30,
+  tasks: 300,
+  samples: [
+    81.49, 78.05, 78.63, 86.86,
+    86.26, 84.42, 80.47, 81.08,
+    80.27, 69.36, 76.84, 85.93,
+    81.61, 76.64, 96.68, 87.02,
+    87.14, 73.56, 93.62, 74.98
+  ],
+  medianMs: 81.28,
+  p95Ms: 93.62,
+  maxMs: 96.68
+}
+  ✓  1 tests/performance.spec.ts:3:1 › actual browser 30 exams / 300 tasks, 20 dashboard navigation samples (3.5s)
+  ✓  2 tests/ui.spec.ts:3:1 › T08 T10 T16 actual demo diff, language, local isolation and screenshot (1.0s)
+  ✓  3 tests/ui.spec.ts:12:1 › T01 T04 actual public text import, user confirmation, state and persistence (617ms)
+[]
+  ✓  4 tests/ui.spec.ts:17:1 › T13 T29 actual offline reopen, mobile overflow and axe (1.3s)
+  ✓  5 tests/ui.spec.ts:23:1 › T14 T27 T30 backup restore and no external request during synthetic workflow (607ms)
+
+  5 passed (9.4s)
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

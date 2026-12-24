@@ -1,0 +1,156 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> applychain@1.0.0-snapshot test
+> vitest run
+
+
+ RUN  v3.2.7 /workspace/shared/ApplyChain
+
+ ❯ tests/domain.test.ts (39 tests | 11 failed) 55ms
+   ✓ input and time > T01-a accepts text/source and extracts references 12ms
+   ✓ input and time > T01-b rejects empty input and javascript URL 1ms
+   ✓ input and time > T02-a same content and source deduplicates in same exam 7ms
+   ✓ input and time > T02-b changed notice stays draft and active rules unchanged 3ms
+   ✓ input and time > T03-a explicit dates 0ms
+   ✓ input and time > T03-b omitted year and invalid day unknown 0ms
+   ✓ input and time > T04-a date-only precision 0ms
+   ✓ input and time > T04-b unknown does not export 2ms
+   ✓ input and time > T05-a candidate not active before confirmation 1ms
+   ✓ input and time > T05-b discarded draft and unknown scope blocked 1ms
+   ✓ input and time > T06-b missing dependency/cycle rejected 1ms
+   ✓ input and time > T11-a exact boundary not presented ready 1ms
+   ✓ input and time > T11-b Beijing instant 0ms
+   ✓ input and time > T15-a risky URL rejected 0ms
+   ✓ input and time > T15-b CSV dangerous prefixes 0ms
+   ✓ input and time > T21-a tri-state 0ms
+   ✓ input and time > T25-a open-only printing 0ms
+   ✓ input and time > T25-b tentative month unknown 0ms
+   × revisions and events > T06-a prerequisites block pending payment 4ms
+     → Cannot set properties of undefined (setting 'requires')
+   ✓ revisions and events > T07-a submitted different from done 2ms
+   ✓ revisions and events > T07-b new attempt does not inherit 1ms
+   × revisions and events > T08-a payment diff update and retain old rule 1ms
+     → Cannot set properties of undefined (setting 'requires')
+   × revisions and events > T08-b new confirmation and B unaffected 1ms
+     → Cannot set properties of undefined (setting 'requires')
+   × revisions and events > T09-a not mentioned print unchanged 1ms
+     → Cannot set properties of undefined (setting 'requires')
+   ✓ revisions and events > T09-b explicit cancellation retains inactive record 1ms
+   × revisions and events > T10-a incompatible target scope rejected 1ms
+     → Cannot set properties of undefined (setting 'requires')
+   × revisions and events > T10-b overlay only A affected 1ms
+     → Cannot set properties of undefined (setting 'requires')
+   × revisions and events > T17-a pending old pay deadline excluded from A export 1ms
+     → Cannot set properties of undefined (setting 'requires')
+   ✓ revisions and events > T18-a same text across exams isolated 1ms
+   × revisions and events > T19-a preserve paid event through amendment and review 1ms
+     → Cannot set properties of undefined (setting 'requires')
+   ✓ storage and exports > T12-a valid ICS stable UID + UTC 1ms
+   × storage and exports > T12-b revision changes UID same 1ms
+     → Cannot set properties of undefined (setting 'requires')
+   ✓ storage and exports > T13-b stale storage revision rejected 4ms
+   × storage and exports > T14-a backup roundtrip exact 1ms
+     → Cannot set properties of undefined (setting 'requires')
+   ✓ storage and exports > T14-b invalid backup rejected 1ms
+   ✓ storage and exports > T20-b date-only export without midnight 1ms
+   ✓ storage and exports > T28-a fold bytes/escape 0ms
+   ✓ storage and exports > T28-b CSV no notes and safe formulas 2ms
+   × storage and exports > T16-b independent IndexedDB mode 1ms
+     → Cannot set properties of undefined (setting 'requires')
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/domain.test.ts > revisions and events > T06-a prerequisites block pending payment
+TypeError: Cannot set properties of undefined (setting 'requires')
+ ❯ makeDemo src/domain/demo.ts:11:6
+
+ ❯ tests/domain.test.ts:32:67
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  tests/domain.test.ts > revisions and events > T08-a payment diff update and retain old rule
+TypeError: Cannot set properties of undefined (setting 'requires')
+ ❯ makeDemo src/domain/demo.ts:11:6
+
+ ❯ tests/domain.test.ts:35:71
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  tests/domain.test.ts > revisions and events > T08-b new confirmation and B unaffected
+TypeError: Cannot set properties of undefined (setting 'requires')
+ ❯ makeDemo src/domain/demo.ts:11:6
+
+ ❯ tests/domain.test.ts:36:65
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  tests/domain.test.ts > revisions and events > T09-a not mentioned print unchanged
+TypeError: Cannot set properties of undefined (setting 'requires')
+ ❯ makeDemo src/domain/demo.ts:11:6
+
+ ❯ tests/domain.test.ts:37:61
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  tests/domain.test.ts > revisions and events > T10-a incompatible target scope rejected
+TypeError: Cannot set properties of undefined (setting 'requires')
+ ❯ makeDemo src/domain/demo.ts:11:6
+
+ ❯ tests/domain.test.ts:39:66
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  tests/domain.test.ts > revisions and events > T10-b overlay only A affected
+TypeError: Cannot set properties of undefined (setting 'requires')
+ ❯ makeDemo src/domain/demo.ts:11:6
+
+ ❯ tests/domain.test.ts:40:55
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  tests/domain.test.ts > revisions and events > T17-a pending old pay deadline excluded from A export
+TypeError: Cannot set properties of undefined (setting 'requires')
+ ❯ makeDemo src/domain/demo.ts:11:6
+
+ ❯ tests/domain.test.ts:41:79
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  tests/domain.test.ts > revisions and events > T19-a preserve paid event through amendment and review
+TypeError: Cannot set properties of undefined (setting 'requires')
+ ❯ makeDemo src/domain/demo.ts:11:6
+
+ ❯ tests/domain.test.ts:43:78
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  tests/domain.test.ts > storage and exports > T12-b revision changes UID same
+TypeError: Cannot set properties of undefined (setting 'requires')
+ ❯ makeDemo src/domain/demo.ts:11:6
+
+ ❯ tests/domain.test.ts:47:55
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  tests/domain.test.ts > storage and exports > T14-a backup roundtrip exact
+TypeError: Cannot set properties of undefined (setting 'requires')
+ ❯ makeDemo src/domain/demo.ts:11:6
+
+ ❯ tests/domain.test.ts:49:54
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  tests/domain.test.ts > storage and exports > T16-b independent IndexedDB mode
+TypeError: Cannot set properties of undefined (setting 'requires')
+ ❯ makeDemo src/domain/demo.ts:11:6
+
+ ❯ tests/domain.test.ts:54:134
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  11 failed | 28 passed (39)
+   Start at  04:03:18
+   Duration  491ms (transform 96ms, setup 0ms, collect 179ms, tests 55ms, environment 0ms, prepare 70ms)
+
