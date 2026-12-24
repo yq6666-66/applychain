@@ -7,3 +7,5 @@ docs/demo/recordings/
 .env*
 docs/demo/demo.webm
 docs/qa/demo-server.log
+docs/demo/demo-final.webm
+docs/qa/demo-final-server.log

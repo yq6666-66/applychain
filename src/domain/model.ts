@@ -44,17 +44,20 @@ export function assertDB(v:unknown):DB{
  return d
 }
 export function assertGraph(rules:Rule[]){const by=new Map(rules.map(r=>[r.id,r])),vis=new Set<string>(),done=new Set<string>();function walk(k:string){if(vis.has(k))fail('DEPENDENCY_CYCLE');if(done.has(k))return;const r=by.get(k);if(!r)fail('DEPENDENCY_MISSING');vis.add(k);r!.requires.forEach(walk);vis.delete(k);done.add(k)}rules.forEach(r=>walk(r.id))}
-export function activeRules(d:DB,examId:string,scope:string){return d.rules.filter(r=>r.active&&(r.scope==='*'||r.scope===scope)&&d.notices.find(n=>n.id===r.sourceId)?.examId===examId)}
+export function activeRules(d:DB,examId:string,scope:string){return d.rules.filter(r=>r.active&&(r.scope==='*'||r.scope===scope)&&d.notices.find(n=>n.id===r.sourceId)?.examId===examId).sort((a,b)=>STAGES.indexOf(a.stage)-STAGES.indexOf(b.stage))}
 export function pendingFor(d:DB,examId:string,scope:string){return d.notices.filter(n=>n.examId===examId&&n.status==='draft'&&(n.scope==='*'||n.scope===scope||n.scope==='?'))}
 export function affected(d:DB,a:Attempt,r:Rule){return pendingFor(d,a.examId,a.scope).some(n=>n.scope==='?'||!n.candidates.length||n.candidates.some(c=>c.targetId===r.id||c.stage===r.stage))}
 export function currentEvent(d:DB,a:Attempt,r:Rule){return d.events.filter(e=>e.attemptId===a.id&&e.ruleId===r.id).at(-1)}
 export const isDone=(s:Status)=>['done','passed','paid','exempt','notRequired','notApplicable'].includes(s)
+export function allowedStatuses(r:Rule):Status[]{if(r.eligibility)return ['notStarted','notApplicable','cancelled'];const common:Status[]=['notStarted','submitted','waiting','correction','rejected','cancelled','notApplicable'];if(['audit','review'].includes(r.stage))return [...common,'passed'];if(r.stage==='pay')return [...common,'paid','exempt','notRequired','paymentFailed'];return [...common,'done']}
+export function stageDone(r:Rule,s:Status){return allowedStatuses(r).includes(s)&&isDone(s)}
+
 export function ruleConflict(d:DB,a:Attempt,r:Rule){return activeRules(d,a.examId,a.scope).some(x=>x.id!==r.id&&x.stage===r.stage&&x.label===r.label&&x.scope!==r.scope)}
 export function changeReview(d:DB,a:Attempt,r:Rule){const e=currentEvent(d,a,r);return affected(d,a,r)||ruleConflict(d,a,r)||!!e&&e.ruleRevision!==r.revision}
-export const completed=(d:DB,a:Attempt,r:Rule)=>{const e=currentEvent(d,a,r);return !!e&&isDone(e.status)&&!changeReview(d,a,r)}
+export const completed=(d:DB,a:Attempt,r:Rule)=>{const e=currentEvent(d,a,r);return !!e&&stageDone(r,e.status)&&!changeReview(d,a,r)}
 export type Readiness='review'|'done'|'blocked'|'future'|'expired'|'ready'|'unknown'|'waiting'
 export function readiness(d:DB,a:Attempt,r:Rule,now:Date):Readiness{
- if(changeReview(d,a,r))return 'review';const e=currentEvent(d,a,r);if(e&&isDone(e.status))return 'done';if(a.archived||e?.status==='cancelled')return 'blocked'
+ if(changeReview(d,a,r))return 'review';const e=currentEvent(d,a,r);if(e&&stageDone(r,e.status))return 'done';if(a.archived||e?.status==='cancelled')return 'blocked'
  const needed=activeRules(d,a.examId,a.scope);if(r.requires.some(k=>!needed.some(x=>x.id===k&&completed(d,a,x))))return 'blocked'
  if(r.condition||r.eligibility){const check=d.checks.filter(c=>c.attemptId===a.id&&c.ruleId===r.id&&c.ruleRevision===r.revision).at(-1);if(!check||check.value==='unknown')return 'unknown';if(check.value==='false')return 'blocked'}
  const s=instant(r.start),end=instant(r.end),cur=now.getTime(),day=dayShanghai(now)

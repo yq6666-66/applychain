@@ -1,7 +1,7 @@
 import {chromium} from 'playwright';import {mkdir,rename} from 'node:fs/promises';
-await mkdir('docs/demo/recordings',{recursive:true});
+const folder=process.env.DEMO_RECORDINGS||'docs/demo/recordings';const outfile=process.env.DEMO_OUTPUT||'docs/demo/demo.webm';await mkdir(folder,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
-const context=await browser.newContext({viewport:{width:1440,height:900},recordVideo:{dir:'docs/demo/recordings',size:{width:1440,height:900}}});
+const context=await browser.newContext({viewport:{width:1440,height:900},recordVideo:{dir:folder,size:{width:1440,height:900}}});
 const page=await context.newPage();const wait=ms=>page.waitForTimeout(ms);
 const target=(name)=>page.getByRole('button',{name,exact:true});
 try{
@@ -15,11 +15,11 @@ try{
  await page.getByLabel('报考尝试').selectOption({label:'B岗'});await wait(11000);
  await page.getByLabel('报考尝试').selectOption({label:'A岗'});await wait(10000);
  await target('日历').first().click();await wait(12000);
- const dl=page.waitForEvent('download');await target('导出 ICS').click();await (await dl).saveAs('docs/demo/recordings/example.ics');await wait(7000);
- await target('备份与设置').click();await wait(8000);const b=page.waitForEvent('download');await target('下载完整 JSON 备份').click();await (await b).saveAs('docs/demo/recordings/example.json');await wait(8000);
+ const dl=page.waitForEvent('download');await target('导出 ICS').click();await (await dl).saveAs(folder+'/example.ics');await wait(7000);
+ await target('备份与设置').click();await wait(8000);const b=page.waitForEvent('download');await target('下载完整 JSON 备份').click();await (await b).saveAs(folder+'/example.json');await wait(8000);
  await target('EN').click();await wait(7000);await target('Today').click();await wait(10000);
  await target('Exit demo').click();await wait(9000);
  // restore visible demo state, verify offline
  await target('Try demo').click();await wait(7000);
  await context.setOffline(true);await page.reload();await wait(7000);await target('Try demo').click();await wait(8000);
-}finally{const video=page.video();await context.close();if(video){const path=await video.path();await rename(path,'docs/demo/demo.webm')}await browser.close()}
+}finally{const video=page.video();await context.close();if(video){const path=await video.path();await rename(path,outfile)}await browser.close()}

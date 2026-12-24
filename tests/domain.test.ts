@@ -70,3 +70,7 @@ it('T24 cancellation payment policies are distinct and do not inherit',async()=>
  }
  expect(db.events.find(e=>e.attemptId===original.id)?.status).toBe('paid')
 })
+it('audit and payment states cannot be confused',async()=>{const {db}=await first(),a=db.attempts[0],audit=db.rules.find(r=>r.stage==='audit')!,pay=db.rules.find(r=>r.stage==='pay')!;
+ expect(()=>record(db,a.id,audit.id,'paid','')).toThrow('INVALID_STAGE_STATUS');
+ expect(()=>record(db,a.id,pay.id,'passed','')).toThrow('INVALID_STAGE_STATUS');
+})

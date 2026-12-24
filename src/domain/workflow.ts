@@ -1,4 +1,4 @@
-import {DB,Notice,RuleInput,Rule,Attempt,Status,activeRules,assertDB,assertGraph,changeReview,currentEvent,dateValid,emptyDB,fail,hashText,id,instant,iso,isDone,validUrl} from './model'
+import {DB,Notice,RuleInput,Rule,Attempt,Status,activeRules,assertDB,assertGraph,changeReview,currentEvent,dateValid,emptyDB,fail,hashText,id,instant,iso,isDone,allowedStatuses,validUrl} from './model'
 import {extract} from './extract'
 export type ImportInput={examId?:string;title:string;kind:'civil'|'postgrad'|'certificate'|'other';url:string;text:string;scope:string;noticeKind:'base'|'amendment'|'correction'}
 export async function addNotice(d:DB,i:ImportInput,clock=()=>new Date()):Promise<{db:DB,noticeId:string}>{
@@ -41,7 +41,7 @@ export function discardNotice(d:DB,nid:string):DB{const n=d.notices.find(n=>n.id
 export function newAttempt(d:DB,examId:string,label:string,scope:string,predecessor?:string):DB{if(!label.trim()||!scope.trim())fail('INVALID_INPUT');return assertDB({...d,attempts:[...d.attempts,{id:id(),examId,label:label.trim(),scope:scope.trim(),archived:false,predecessor}]})}
 export function archiveAttempt(d:DB,a:Attempt):DB{return assertDB({...d,attempts:d.attempts.map(x=>x.id===a.id?{...x,archived:true}:x)})}
 export function record(d:DB,attemptId:string,ruleId:string,status:Status,note:string,review=false,clock=()=>new Date()):DB{
- const a=d.attempts.find(a=>a.id===attemptId);if(!a||a.archived)fail('ATTEMPT_ARCHIVED');const r=activeRules(d,a.examId,a.scope).find(r=>r.id===ruleId);if(!r)fail('RULE_NOT_FOUND')
+ const a=d.attempts.find(a=>a.id===attemptId);if(!a||a.archived)fail('ATTEMPT_ARCHIVED');const r=activeRules(d,a.examId,a.scope).find(r=>r.id===ruleId);if(!r)fail('RULE_NOT_FOUND');if(!allowedStatuses(r).includes(status))fail('INVALID_STAGE_STATUS')
  const prev=currentEvent(d,a,r);if(review&&(!prev||prev.ruleRevision===r.revision||!isDone(prev.status)||status!==prev.status))fail('INVALID_REVIEW')
  if(note.length>200)fail('NOTE_TOO_LONG');return assertDB({...d,events:[...d.events,{id:id(),attemptId,ruleId,ruleRevision:r.revision,status,at:iso(clock),note,review}]})
 }

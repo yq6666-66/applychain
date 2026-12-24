@@ -1,0 +1,19 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> applychain@1.0.0-snapshot build
+> tsc --noEmit && vite build && node scripts/sw.mjs
+
+src/pages/NoticePages.tsx(20,8): error TS17014: JSX fragment has no corresponding closing tag.
+src/pages/NoticePages.tsx(20,4470): error TS1003: Identifier expected.
+src/pages/NoticePages.tsx(21,1): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/pages/NoticePages.tsx(22,37): error TS1005: '}' expected.
+src/pages/NoticePages.tsx(22,62): error TS1382: Unexpected token. Did you mean `{'>'}` or `&gt;`?
+src/pages/NoticePages.tsx(22,67): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/pages/NoticePages.tsx(22,70): error TS1109: Expression expected.
+src/pages/NoticePages.tsx(22,1158): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/pages/NoticePages.tsx(23,1): error TS1005: '</' expected.
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
